@@ -4,7 +4,7 @@ Makes the app report that it was installed from the Play Store, which is what it
 Play licensing check accepts.
 
 * **Package**: `com.wispr.flowapp`
-* **Target version**: 2.8.7
+* **Target version**: 2.9.1
 * **Evidence**: [`WHY.md`](../../WHY.md), [`analysis/wispr-flow-2.6.2.md`](../../analysis/wispr-flow-2.6.2.md) §4.4,
   [`analysis/wispr-flow-2.8.7.md`](../../analysis/wispr-flow-2.8.7.md) §2
 
@@ -21,7 +21,7 @@ rather than anything else.
 
 ## What the patch changes
 
-Four signatures, ten call sites, answered across the whole tree. The call is kept; only the
+Four signatures, eleven call sites, answered across the whole tree. The call is kept; only the
 value it returns is replaced. Three of them answer `com.android.vending`; `getPackageSource`
 returns the integer `2` instead, because it is a number.
 
@@ -29,13 +29,13 @@ returns the integer `2` instead, because it is a number.
 |---|---|---|
 | `InstallSourceInfo.getInstallingPackageName()` | 4 | the licence gate that decides whether the app runs, plus review, telemetry and attribution |
 | `PackageManager.getInstallerPackageName(String)` | 4 | the pre-API-30 form of the same question, read by Sentry, AppsFlyer and obfuscated SDK code |
-| `InstallSourceInfo.getInitiatingPackageName()` | 1 | the neighbouring attribution field |
+| `InstallSourceInfo.getInitiatingPackageName()` | 2 | the neighbouring attribution field, and the licence gate when its `useInitiatingPackageForLocalCheck` switch is set |
 | `InstallSourceInfo.getPackageSource()` | 1 | the numeric source, read by the install-source telemetry |
 
 **Why tree-wide and not per class.** From 2.8.7 the readers sit in classes whose names carry
 nothing (`n0`, `ln0`, `j65`) and change with every release. The hooks match the platform
 signature instead, and state how many sites the version had: a release that adds or drops one
-fails the patch rather than being half-applied. All ten sites were checked to query *this*
+fails the patch rather than being half-applied. All eleven sites were checked to query *this*
 package, which is what makes the wide answer safe.
 
 ## Applying it
@@ -59,7 +59,7 @@ stops at the licensing dialog.
 
 * **Client-side claim only.** Play Integrity API verdicts are untouched; the app does not gate
   on one.
-* **Version-specific.** The seven sites are pinned by class and method and by an exact count.
+* **Version-specific.** The eleven sites are pinned by signature and by an exact count.
   A new version that adds, moves or removes a site fails the patch instead of applying a
   partial spoof.
 * **The claim is only as good as the check.** If a future version verifies the signature on

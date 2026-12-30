@@ -4,7 +4,7 @@ Removes the free-plan weekly word quota, so dictation keeps working past the lim
 being refused.
 
 * **Package**: `com.wispr.flowapp`
-* **Target version**: 2.8.7 (see `compatibility` in [`patch.json`](patch.json))
+* **Target version**: 2.9.1 (see `compatibility` in [`patch.json`](patch.json))
 * **Evidence**: [`analysis/wispr-flow-2.6.2.md`](../../analysis/wispr-flow-2.6.2.md) §4,
   [`analysis/wispr-flow-2.8.7.md`](../../analysis/wispr-flow-2.8.7.md) §1
 
