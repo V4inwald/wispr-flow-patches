@@ -1,3 +1,9 @@
+## [1.4.0-dev.1](https://github.com/V4inwald/wispr-flow-patches/compare/v1.3.0...v1.4.0-dev.1) (2026-12-30)
+
+### ✨ New Features
+
+* support Wispr Flow 2.9.1 ([94c26d3](https://github.com/V4inwald/wispr-flow-patches/commit/94c26d3b2851b2b7ca895dc54a587b6f4d6da1d5))
+
 ## [1.3.0](https://github.com/V4inwald/wispr-flow-patches/compare/v1.2.0...v1.3.0) (2026-11-16)
 
 ### ✨ New Features

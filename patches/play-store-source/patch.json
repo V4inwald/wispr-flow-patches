@@ -5,9 +5,9 @@
   "summary": "Reports the app as installed from the Play Store, so the bundled Play licensing check accepts a re-signed build.",
   "compatibility": {
     "package": "com.wispr.flowapp",
-    "version": "2.8.7",
+    "version": "2.9.1",
     "minSdk": 33,
-    "evidence": "analysis/wispr-flow-2.8.7.md"
+    "evidence": "analysis/wispr-flow-2.9.1.md"
   },
   "hooks": [
     {
@@ -33,12 +33,12 @@
     {
       "id": "initiatingPackageName",
       "kind": "callsite-global",
-      "why": "AppsFlyer reads the initiating installer next to the installing one; a patched install must not be attributed to an unknown store.",
+      "why": "AppsFlyer reads the initiating installer next to the installing one, and the Play licence gate now asks for it too when its useInitiatingPackageForLocalCheck switch is set: both must answer the store name, otherwise either the attribution or the gate breaks.",
       "invoke": "Landroid/content/pm/InstallSourceInfo;->getInitiatingPackageName()Ljava/lang/String;",
       "result": "move-result-object",
       "replace_with": "const-string",
       "literal": "com.android.vending",
-      "expect": 1
+      "expect": 2
     },
     {
       "id": "packageSource",
